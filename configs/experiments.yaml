@@ -1,0 +1,29 @@
+# Robustness, data-efficiency, and ablation experiment parameters (Tables 3-6)
+
+gaussian_noise_sigmas:
+  - 0.05
+  - 0.10
+  - 0.15
+  - 0.20
+  - 0.25
+
+salt_pepper_densities:
+  - 0.05
+  - 0.10
+  - 0.15
+  - 0.20
+
+data_fractions:
+  - 0.15
+  - 0.30
+  - 0.50
+  - 0.75
+  - 0.90
+
+significance:
+  confidence_level: 0.95
+  alpha: 0.05
+
+latency:
+  batch_size: 1
+  warmup_runs: 20

@@ -1,0 +1,78 @@
+# Architectural comparison defaults (Table 1 and Table 2)
+# Override architecture/backbone from CLI via:
+#   python scripts/train.py --config configs/detr_baselines.yaml --architecture detr --backbone resnet101
+
+seed: 42
+
+dataset:
+  root_dir: "./data/TXL-PBC"
+  image_size: 1024
+  classes:
+    - WBC
+    - RBC
+    - Platelet
+  split_ratio: [0.7, 0.2, 0.1]
+  train_fraction: 1.0
+  num_workers: 4
+
+model:
+  architecture: "detr"
+  backbone: "resnet50"
+  pretrained_backbone: true
+  num_classes: 3
+  num_queries: 100
+  freeze_backbone_batch_norms: false
+
+loss:
+  use_dynamic_weights: true
+  epsilon: 1.0e-6
+  eos_coef: 0.1
+  cls_loss_coef: 1.0
+  bbox_loss_coef: 5.0
+  giou_loss_coef: 0.0
+  aux_loss_weight: 0.5
+  matcher_cost_class: 1.0
+  matcher_cost_bbox: 5.0
+  matcher_cost_giou: 2.0
+
+training:
+  epochs: 100
+  batch_size: 24
+  grad_accum_steps: 1
+  backbone_lr: 1.0e-5
+  head_lr: 1.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 200
+  grad_clip_norm: 0.1
+  amp: true
+  early_stopping_patience: 15
+  output_dir: "./outputs/baselines"
+
+evaluation:
+  score_threshold: 0.5
+  iou_threshold: 0.5
+  max_detections: 300
+
+# Supported model/backbone pairs for benchmark runs:
+# DETR variants: detr, deformable_detr, rf_detr, rt_detr
+# DETR backbones: resnet50, resnet101, hgnetv2_b, hgnetv2_l
+# CNN baselines: yolov11s, faster_rcnn_r50, faster_rcnn_r101
+presets:
+  detr_r50:
+    architecture: "detr"
+    backbone: "resnet50"
+  detr_r101:
+    architecture: "detr"
+    backbone: "resnet101"
+  deformable_detr_r50:
+    architecture: "deformable_detr"
+    backbone: "resnet50"
+  rt_detr_hgnetv2_l:
+    architecture: "rt_detr"
+    backbone: "hgnetv2_l"
+  yolov11s:
+    architecture: "yolov11s"
+  faster_rcnn_r50:
+    architecture: "faster_rcnn_r50"
+  faster_rcnn_r101:
+    architecture: "faster_rcnn_r101"

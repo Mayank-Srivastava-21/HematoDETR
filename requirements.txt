@@ -1,0 +1,13 @@
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.44.0
+timm>=1.0.8
+scipy>=1.11.0
+numpy>=1.26.0
+Pillow>=10.0.0
+PyYAML>=6.0
+matplotlib>=3.8.0
+tqdm>=4.66.0
+ultralytics>=8.3.0
+# Optional baseline dependency for RF-DETR experiments:
+# rfdetr>=1.0.0
