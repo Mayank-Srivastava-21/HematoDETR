@@ -75,7 +75,7 @@ python scripts/train.py --config configs/detr_baselines.yaml --data_dir ./data/T
 
 ### 2. Evaluate and Run Noise Robustness Suite
 
-Evaluate a checkpoint on clean test images, all Gaussian ($\sigma \in \{0.05, \dots, 0.25\}$) and Salt & Pepper ($5\%\text{--}20\%$) corruptions, and run paired Wilcoxon signed-rank tests against a baseline:
+Evaluate a checkpoint on clean test images, all Gaussian and Salt & Pepper corruptions, and run paired Wilcoxon signed-rank tests against a baseline:
 
 ```bash
 python scripts/evaluate.py \
@@ -90,16 +90,16 @@ python scripts/evaluate.py \
 ### 3. Ablation, Data Efficiency, Latency, and Qualitative Figures
 
 ```bash
-# Dynamic class-weighted loss ablation (Table 6)
+# Dynamic class-weighted loss ablation
 python scripts/train.py --config configs/hematodetr.yaml --data_dir ./data/TXL-PBC --disable_dynamic_weights --output_dir ./outputs/hematodetr_unweighted
 
-# Limited training data benchmark (Table 5: 15%, 30%, 50%, 75%, 90%)
+# Limited training data benchmark ( 15%, 30%, 50%, 75%, 90%)
 python scripts/train_data_fractions.py --data_dir ./data/TXL-PBC --architecture rt_detr --backbone hgnetv2_l
 
-# Batch-size-1 inference latency benchmark (Section 4.7)
+# Batch-size-1 inference latency benchmark
 python scripts/benchmark_latency.py --data_dir ./data/TXL-PBC --checkpoint ./outputs/hematodetr/best.pt
 
-# Qualitative comparison panels (Figure 2: Blue=RBC, Green=WBC, Red=Platelet)
+# Qualitative comparison panels
 python scripts/visualize.py --data_dir ./data/TXL-PBC --hematodetr_ckpt ./outputs/hematodetr/best.pt --yolo_ckpt ./outputs/yolov11s/weights/best.pt
 ```
 
