@@ -93,7 +93,7 @@ python scripts/evaluate.py \
 # Dynamic class-weighted loss ablation
 python scripts/train.py --config configs/hematodetr.yaml --data_dir ./data/TXL-PBC --disable_dynamic_weights --output_dir ./outputs/hematodetr_unweighted
 
-# Limited training data benchmark ( 15%, 30%, 50%, 75%, 90%)
+# Limited training data benchmark (15%, 30%, 50%, 75%, 90%)
 python scripts/train_data_fractions.py --data_dir ./data/TXL-PBC --architecture rt_detr --backbone hgnetv2_l
 
 # Batch-size-1 inference latency benchmark
