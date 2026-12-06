@@ -115,7 +115,3 @@ If you find this work useful in your research, please cite:
   year={2026}
 }
 ```
-
-## License
-
-This project is released under the MIT License. See [LICENSE](LICENSE) for details.
