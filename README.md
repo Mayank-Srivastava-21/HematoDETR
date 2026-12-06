@@ -8,15 +8,6 @@ Official PyTorch implementation of **HematoDETR**, accepted at the **11th Intern
 
 HematoDETR adapts RT-DETR with an HGNetv2-L backbone, multi-scale hybrid feature interaction, IoU-aware object query selection, and a dynamically class-weighted Hungarian matching loss to detect Red Blood Cells (RBCs), White Blood Cells (WBCs), and Platelets in peripheral blood smear microscopy images at 1024x1024 resolution.
 
-### Key Results on TXL-PBC
-
-| Model | mAP50 | mAP50-95 | Precision | Recall | F1-Score | Platelet F1 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **HematoDETR (RT-DETR + HGNetv2-L)** | **0.992** | 0.857 | **0.991** | 0.924 | 0.956 | **0.999** |
-| YOLOv11s | 0.984 | **0.858** | 0.959 | 0.955 | **0.957** | 0.932 |
-| Faster R-CNN (ResNet-101) | 0.972 | 0.804 | 0.889 | 0.976 | 0.931 | 0.870 |
-| Faster R-CNN (ResNet-50) | 0.969 | 0.798 | 0.884 | **0.978** | 0.929 | 0.867 |
-
 ## Repository Structure
 
 ```text
