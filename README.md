@@ -1,6 +1,6 @@
 # HematoDETR: A Novel DETR Model for Peripheral Blood Smear Images
 
-Official PyTorch implementation of **HematoDETR**, accepted at the **11th International Conference on Computer Vision & Image Processing (CVIP) 2026**.
+Implementation of **HematoDETR**, accepted at the **11th International Conference on Computer Vision & Image Processing (CVIP) 2026**.
 
 **Authors:** Mayank Srivastava (IISER Bhopal) and Anabik Pal (IISER Berhampur)
 
